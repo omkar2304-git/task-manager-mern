@@ -17,3 +17,9 @@ Invalid email (abc)	"Please enter a valid email address"	Passed
 Name with only spaces	"All fields are required"	Passed
 Duplicate email	"Email already registered"	Passed
 | Password sent as a number | "Email and password must be text" | Passed |
+| Edit task with empty title | Rejected | Passed |
+| Edit task with invalid status ("banana") | Rejected | Passed |
+| Create task with invalid priority | Rejected | (your result) |
+| Create task with invalid due date | Rejected | (your result) |
+| Create task with invalid priority ("urgent") | Rejected | Passed |
+| Create task with invalid due date | Rejected | Passed |
