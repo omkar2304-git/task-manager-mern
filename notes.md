@@ -16,3 +16,4 @@ Test	Expected	Result
 Invalid email (abc)	"Please enter a valid email address"	Passed
 Name with only spaces	"All fields are required"	Passed
 Duplicate email	"Email already registered"	Passed
+| Password sent as a number | "Email and password must be text" | Passed |

@@ -15,6 +15,9 @@ router.post("/register", async (req, res) => {
     if (!name || !String(name).trim() || !email || !password) {
       return res.status(400).json({ message: "All fields are required" });
     }
+    if (typeof email !== "string" || typeof password !== "string") {
+      return res.status(400).json({ message: "Email and password must be text" });
+    }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
       return res.status(400).json({ message: "Please enter a valid email address" });
