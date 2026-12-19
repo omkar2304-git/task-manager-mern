@@ -7,6 +7,11 @@ export default function Dashboard() {
   const [form, setForm] = useState({ title: "", description: "", priority: "medium" });
   const [filter, setFilter] = useState({ status: "", priority: "" });
   const [error, setError] = useState("");
+
+  // Editing state: which task is being edited, and its temporary values
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState({ title: "", description: "" });
+
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
@@ -42,6 +47,34 @@ export default function Dashboard() {
       loadTasks();
     } catch (err) {
       setError(err.response?.data?.message || "Could not add task");
+    }
+  };
+
+  // Open the edit boxes with the task's current values
+  const startEdit = (task) => {
+    setError("");
+    setEditingId(task._id);
+    setEditForm({ title: task.title, description: task.description || "" });
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setError("");
+  };
+
+  // Save changes through PUT /tasks/:id
+  const saveEdit = async (id) => {
+    if (!editForm.title.trim()) {
+      setError("Title is required");
+      return;
+    }
+    try {
+      await api.put(`/tasks/${id}`, editForm);
+      setEditingId(null);
+      setError("");
+      loadTasks();
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not save changes");
     }
   };
 
@@ -122,19 +155,47 @@ export default function Dashboard() {
           key={task._id}
           style={{ border: "1px solid #888", borderRadius: 6, padding: 12, marginBottom: 10 }}
         >
-          <strong style={{ textDecoration: task.status === "completed" ? "line-through" : "none" }}>
-            {task.title}
-          </strong>
-          <span style={{ marginLeft: 10, fontSize: 12 }}>
-            [{task.priority}] [{task.status}]
-          </span>
-          {task.description && <p style={{ margin: "6px 0" }}>{task.description}</p>}
-          <div>
-            <button onClick={() => toggleStatus(task)} style={{ marginRight: 8 }}>
-              {task.status === "pending" ? "Mark complete" : "Mark pending"}
-            </button>
-            <button onClick={() => deleteTask(task._id)}>Delete</button>
-          </div>
+          {editingId === task._id ? (
+            // Edit mode: show input boxes with Save and Cancel
+            <div>
+              <input
+                placeholder="Title"
+                value={editForm.title}
+                onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
+                style={box}
+              />
+              <input
+                placeholder="Description"
+                value={editForm.description}
+                onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
+                style={box}
+              />
+              <button onClick={() => saveEdit(task._id)} style={{ marginRight: 8 }}>
+                Save
+              </button>
+              <button onClick={cancelEdit}>Cancel</button>
+            </div>
+          ) : (
+            // Normal mode: show the task
+            <div>
+              <strong style={{ textDecoration: task.status === "completed" ? "line-through" : "none" }}>
+                {task.title}
+              </strong>
+              <span style={{ marginLeft: 10, fontSize: 12 }}>
+                [{task.priority}] [{task.status}]
+              </span>
+              {task.description && <p style={{ margin: "6px 0" }}>{task.description}</p>}
+              <div>
+                <button onClick={() => toggleStatus(task)} style={{ marginRight: 8 }}>
+                  {task.status === "pending" ? "Mark complete" : "Mark pending"}
+                </button>
+                <button onClick={() => startEdit(task)} style={{ marginRight: 8 }}>
+                  Edit
+                </button>
+                <button onClick={() => deleteTask(task._id)}>Delete</button>
+              </div>
+            </div>
+          )}
         </div>
       ))}
     </div>
