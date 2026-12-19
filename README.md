@@ -92,3 +92,18 @@ Tested manually with PowerShell requests and in the browser.
 - **How it helped:** it produced the edit state, the start, cancel and save functions and the Edit button.
 - **What I verified:** I reviewed the code before using it and found it removed the `form` state used by the Add Task form and sent the wrong data, which would crash the page. I fixed that and tested add, edit, cancel, the empty-title error, complete, filter and delete in the browser.
 - **Outcome:** the edit feature works after my fixes.
+
+## Screenshots
+
+### Login
+![Login](DASHBOARD.png/login.png)
+
+### Dashboard
+![Dashboard](DASHBOARD/dashboard.png)
+
+### Edit task
+![Edit task](TITLEISREQ.png/edit-task.png)
+
+### Validation and error handling
+![Validation error](screenshots/validation-error.png)
+![Login error](screenshots/login-error.png)
