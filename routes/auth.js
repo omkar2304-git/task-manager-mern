@@ -12,8 +12,12 @@ const createToken = (id) =>
 router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
-    if (!name || !email || !password) {
+    if (!name || !String(name).trim() || !email || !password) {
       return res.status(400).json({ message: "All fields are required" });
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      return res.status(400).json({ message: "Please enter a valid email address" });
     }
     if (password.length < 6) {
       return res.status(400).json({ message: "Password must be at least 6 characters" });
@@ -29,6 +33,9 @@ router.post("/register", async (req, res) => {
       user: { id: user._id, name: user.name, email: user.email },
     });
   } catch (err) {
+    if (err.code === 11000) {
+      return res.status(400).json({ message: "Email already registered" });
+    }
     res.status(500).json({ message: "Server error" });
   }
 });

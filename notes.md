@@ -12,3 +12,7 @@
 | Logout | Redirects to login page | Passed |
 | Open dashboard when logged out | Redirects to login | Passed |
 | Wrong password | "Invalid email or password" | Passed |
+Test	Expected	Result
+Invalid email (abc)	"Please enter a valid email address"	Passed
+Name with only spaces	"All fields are required"	Passed
+Duplicate email	"Email already registered"	Passed
